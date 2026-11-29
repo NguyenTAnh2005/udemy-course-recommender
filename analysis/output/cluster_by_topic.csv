@@ -1,4 +1,6 @@
-﻿cluster,business,design,english,python,web development
-0,179,159,162,65,90
-1,48,58,54,130,142
-2,54,67,88,115,62
+topic,0,1,2
+business,1133,387,169
+design,1011,422,249
+english,925,361,189
+python,581,714,348
+web,594,695,294

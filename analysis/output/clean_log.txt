@@ -1,0 +1,16 @@
+Raw: 10589 dòng
+Bỏ url trùng: loại 0 dòng
+Khôi phục title từ URL: 984 dòng
+Bỏ khóa Free: loại 984 dòng (10589 -> 9605)
+Thiếu theo cột: price_list=984, rating=1335, num_ratings=1335, hours=1267, lectures=1267, discount_pct=984
+Bỏ dòng thiếu thuộc tính K-means: loại 1521 dòng (9605 -> 8084)
+Bỏ dòng bất thường: loại 0 dòng (8084 -> 8084)
+Bỏ dòng trùng tổ hợp số liệu: loại 12 dòng (8084 -> 8072)
+Còn lại: 8072 dòng; levels thiếu: 0
+Theo topic:
+topic
+business    1689
+design      1682
+python      1643
+web         1583
+english     1475

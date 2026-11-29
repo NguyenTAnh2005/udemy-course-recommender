@@ -1,4 +1,4 @@
-﻿cluster,n_courses,pct,price_list_mean,price_list_median,rating_mean,rating_median,num_ratings_mean,num_ratings_median,hours_mean,hours_median,lectures_mean,lectures_median,discount_pct_mean,discount_pct_median
-0,655,44.5,443122.14,399000.0,4.48,4.5,769.67,65.0,3.11,2.5,31.76,28.0,37.87,37.6
-1,432,29.3,442842.59,399000.0,4.41,4.5,1109.32,139.0,21.62,14.25,157.56,119.5,37.75,37.6
-2,386,26.2,1464440.41,1419000.0,4.56,4.6,14151.91,2316.0,20.31,12.0,165.24,104.0,79.51,80.5
+cluster,size,pct,price_list,rating,num_ratings,hours,lectures,discount_pct
+0,4244,52.6,399000.0,4.4,30.0,2.5,24.0,50.13
+1,2579,31.9,399000.0,4.5,94.0,10.5,85.0,50.13
+2,1249,15.5,1279000.0,4.5,765.0,11.5,97.0,83.62

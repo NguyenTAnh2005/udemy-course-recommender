@@ -1,7 +1,7 @@
 // Thu thập các thẻ khóa học đang hiển thị trên trang kết quả tìm kiếm Udemy.
 // Cách dùng: lưu vào DevTools > Sources > Snippets, mỗi trang kết quả bấm Run một lần.
 (() => {
-  const TOPIC = 'business';   // ← đổi cho mỗi chủ đề: python | web | english | design | business
+  const TOPIC = 'english';   // ← đổi cho mỗi chủ đề: python | web | english | design | business
   const KEY = 'udemy_courses';
   const hrefOf = a => a.href.split('?')[0].split('#')[0];
 
@@ -58,8 +58,12 @@
 
   // 3) Cộng dồn, giữ bản ghi đầu tiên nếu trùng URL (kể cả trùng giữa các chủ đề)
   const store = JSON.parse(localStorage.getItem(KEY) || '{}');
+  const seen = new Set(JSON.parse(localStorage.getItem('udemy_seen') || '[]'));
+  const slug = u => u.replace('https://www.udemy.com/course/', '');
   let added = 0;
-  rows.filter(r => r.url && r.title).forEach(r => { if (!store[r.url]) { store[r.url] = r; added++; } });
+  rows.filter(r => r.url && r.title).forEach(r => {
+    if (!store[r.url] && !seen.has(slug(r.url))) { store[r.url] = r; added++; }
+  });
   localStorage.setItem(KEY, JSON.stringify(store));
 
   const all = Object.values(store);
