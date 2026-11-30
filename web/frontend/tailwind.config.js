@@ -1,12 +1,8 @@
+// tailwind.config.js
 /** @type {import('tailwindcss').Config} */
 export default {
-  darkMode: 'class', // ← BẮT BUỘC cho nút sáng/tối hoạt động
-  content: [
-    './index.html',
-    './src/**/*.{js,jsx,ts,tsx}',
-  ],
-  theme: {
-    extend: {},
-  },
+  darkMode: "class", // ⚠️ BẮT BUỘC để theme hoạt động
+  content: ["./index.html", "./src/**/*.{js,jsx}"],
+  theme: { extend: {} },
   plugins: [],
-}
+};
