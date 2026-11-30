@@ -1,12 +1,12 @@
-// src/components/Tabs.jsx
 import { NavLink } from "react-router-dom";
-import { LayoutDashboard, Boxes, BarChart3, ListFilter } from "lucide-react";
+import { LayoutDashboard, Boxes, BarChart3, ListFilter, Sparkles } from "lucide-react";
 
 const TABS = [
   { to: "/overview", label: "Tổng quan", icon: LayoutDashboard },
   { to: "/clusters", label: "Cụm", icon: Boxes },
   { to: "/breakdown", label: "Phân bổ", icon: BarChart3 },
   { to: "/courses", label: "Khóa học", icon: ListFilter },
+  { to: "/predict", label: "Dự đoán", icon: Sparkles }, // ← MỚI
 ];
 
 export default function Tabs() {
