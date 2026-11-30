@@ -1,4 +1,3 @@
-// src/components/tabs/OverviewTab.jsx
 import {
   Bar,
   CartesianGrid,
@@ -10,10 +9,11 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { GraduationCap, Boxes, Gauge } from "lucide-react";
 
 import useDashboardData from "../../hooks/useDashboardData";
 import { CARD_BASE, TEXT_SUBTITLE, TEXT_MUTED } from "../../utils/style";
-import { fmtNum } from "../../lib/format";
+import { COLORS, fmtNum } from "../../lib/format";
 import { LoadingBox, ErrorBox, KPI } from "../Common";
 
 export default function OverviewTab() {
@@ -34,9 +34,15 @@ export default function OverviewTab() {
     <div className="space-y-6">
       {/* ─── KPI ───────────────────────────────── */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <KPI label="Tổng số khóa học" value={fmtNum(summary.n_courses)} />
-        <KPI label="Số cụm (KMeans)" value={fmtNum(summary.n_clusters)} />
-        <KPI label="Silhouette" value={fmtNum(summary.silhouette, 4)} hint="Càng cao càng tách biệt" />
+        <KPI label="Tổng số khóa học" value={fmtNum(summary.n_courses)} icon={GraduationCap} accent={COLORS[0]} />
+        <KPI label="Số cụm (KMeans)" value={fmtNum(summary.n_clusters)} icon={Boxes} accent={COLORS[1]} />
+        <KPI
+          label="Silhouette"
+          value={fmtNum(summary.silhouette, 4)}
+          hint="Càng cao càng tách biệt"
+          icon={Gauge}
+          accent={COLORS[2]}
+        />
       </div>
 
       {/* ─── PCA ───────────────────────────────── */}

@@ -1,0 +1,12 @@
+{
+  "names": {
+    "0": "Khóa ngắn, nhập môn",
+    "1": "Khóa dài, thiên về lập trình",
+    "2": "Khóa chủ lực, đông học viên"
+  },
+  "descs": {
+    "0": "Ngắn nhất (~2,5 giờ, ~24 bài giảng), ít lượt đánh giá nhất (~30).",
+    "1": "Thời lượng dài (~10,5 giờ, ~85 bài giảng), ~94 lượt đánh giá, giảm giá ~50%.",
+    "2": "Giá gốc cao (~1,28 triệu), giảm giá sâu (~84%), nhiều lượt đánh giá nhất (~765)."
+  }
+}

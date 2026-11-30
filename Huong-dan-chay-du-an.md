@@ -1,95 +1,171 @@
-# Hướng dẫn chạy dự án
+<div align="center">
 
-Dự án gồm 3 phần: **cào dữ liệu** (`scripts/`), **phân tích** (`analysis/`) và **dashboard** (`web/frontend/`).
-Dữ liệu và file JSON đã có sẵn trong repo, nên nếu chỉ muốn xem dashboard thì làm **Cách 1** là đủ.
+# 🚀 Hướng dẫn chạy dự án
 
-## Yêu cầu
+**Pipeline phân tích · Backend FastAPI · Dashboard React/Vite**
 
-- Node.js 18 trở lên (kèm npm)
-- Python 3.10 trở lên (chỉ cần khi chạy lại phần phân tích)
-- Trình duyệt (Chrome, Brave, Edge...) nếu muốn cào lại dữ liệu
+</div>
 
-## Cách 1: Chạy dashboard (nhanh nhất)
+---
 
-Mở terminal tại thư mục gốc của dự án (thư mục `CODE`):
+> [!IMPORTANT]
+> Để dùng đầy đủ các trang, cần chạy **cả backend lẫn frontend**. Các lệnh dưới đây giả định terminal đang ở thư mục gốc `code/`.
 
-```bash
+---
+
+## 📑 Mục lục
+
+- [Yêu cầu môi trường](#-yêu-cầu-môi-trường)
+- [Chạy dashboard](#️-chạy-dashboard)
+  - [1. Backend](#1️⃣-cài-và-khởi-động-backend)
+  - [2. Frontend](#2️⃣-cài-và-khởi-động-frontend)
+- [Chạy lại pipeline phân tích](#-chạy-lại-pipeline-phân-tích)
+- [Thu thập dữ liệu Udemy](#️-thu-thập-dữ-liệu-udemy)
+- [Xử lý lỗi thường gặp](#-xử-lý-lỗi-thường-gặp)
+
+---
+
+## ✅ Yêu cầu môi trường
+
+| Thành phần         | Phiên bản tối thiểu        | Ghi chú                                                                     |
+| :----------------- | :------------------------- | :-------------------------------------------------------------------------- |
+| 🐍 **Python**      | **3.12+**                  | Phù hợp với phiên bản NumPy được khóa trong `analysis/requirements.txt`     |
+| 🟢 **Node.js**     | **20.19+** hoặc **22.13+** | Kèm npm; phù hợp với Vite và các công cụ frontend trong `package-lock.json` |
+| 🌐 **Trình duyệt** | Hiện đại                   | Cần nếu muốn thu thập lại dữ liệu từ Udemy                                  |
+
+Kiểm tra phiên bản:
+
+```powershell
+python --version
+node --version
+npm --version
+```
+
+---
+
+## 🖥️ Chạy dashboard
+
+### 1️⃣ Cài và khởi động backend
+
+Mở **terminal thứ nhất** tại thư mục gốc `code/`:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r web/backend/requirements.txt
+```
+
+> [!NOTE]
+> Database SQLite **không được lưu trong Git**. Tạo database lần đầu từ `data/clustered_data.csv`:
+
+```powershell
+python web/backend/scripts/build_db.py
+```
+
+Sau đó chạy API:
+
+```powershell
+python -m uvicorn main:app --app-dir web/backend --reload
+```
+
+| Dịch vụ               | Địa chỉ                      |
+| :-------------------- | :--------------------------- |
+| 🌐 API                | <http://127.0.0.1:8000>      |
+| 📖 Tài liệu tương tác | <http://127.0.0.1:8000/docs> |
+
+> [!WARNING]
+> `build_db.py` **tạo mới và thay thế** database cục bộ nếu đã tồn tại. Chạy lại khi muốn nạp lại dữ liệu CSV vào SQLite.
+
+---
+
+### 2️⃣ Cài và khởi động frontend
+
+Mở **terminal thứ hai** tại thư mục gốc `code/`:
+
+```powershell
 cd web/frontend
-npm install
+npm ci
 npm run dev
 ```
 
-Mở địa chỉ hiển thị trong terminal (thường là `http://localhost:5173`).
+Mở địa chỉ Vite in ra trong terminal, thường là **<http://localhost:5173>**.
 
-Dashboard đọc dữ liệu từ các file JSON trong `web/frontend/public/data/`:
-`summary.json`, `clusters.json`, `breakdown.json`, `points.json`, `courses.json`.
+> [!TIP]
+> Vite chuyển tiếp các yêu cầu `/api` tới backend tại cổng 8000. Các trang tổng quan đọc JSON trong `web/frontend/public/data/`; trang danh sách khóa học và trang dự đoán cần **backend đang chạy**.
 
-## Cách 2: Chạy lại toàn bộ phân tích
+---
 
-### Bước 1. Cài môi trường Python
+## 🔄 Chạy lại pipeline phân tích
 
-Tại thư mục gốc `CODE`:
+> [!NOTE]
+> Chỉ cần làm bước này khi muốn **xử lý lại CSV** hoặc **cập nhật dashboard/mô hình**.
 
-```bash
-python -m venv .venv
+Từ thư mục gốc `code/`, kích hoạt môi trường ảo rồi cài các thư viện phân tích:
 
-# Windows
-.venv\Scripts\activate
-# macOS / Linux
-source .venv/bin/activate
-
-pip install -r analysis/requirements.txt
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r analysis/requirements.txt
 ```
 
-### Bước 2. Chạy các script theo thứ tự
+Chạy các script **theo đúng thứ tự**:
 
-```bash
-python analysis/clean.py        # data/raw_data.csv  -> data/clean_data.csv
-python analysis/kmeans.py       # data/clean_data.csv -> data/clustered_data.csv + analysis/output/
-python analysis/level_price.py  # phân bố level và giá hiện tại theo cụm
-python analysis/export_json.py  # xuất JSON vào web/frontend/public/data/
+```powershell
+python analysis/clean.py
+python analysis/features.py
+python analysis/pca.py
+python analysis/kmeans.py --k 3
+python analysis/export_json.py --k 3
+python analysis/train_model.py
+python web/backend/scripts/build_db.py
 ```
 
-Sau khi chạy `export_json.py`, kiểm tra số liệu: silhouette in ra phải xấp xỉ **0.2968** (K = 4).
-Có thể dùng `web/frontend/public/data/check_json.py` để kiểm tra các file JSON.
+### 📤 Các đầu ra chính
 
-| Script           | Đầu vào                                      | Đầu ra                                                                             |
-| ---------------- | -------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `clean.py`       | `data/raw_data.csv`                          | `data/clean_data.csv` (1473 dòng)                                                  |
-| `kmeans.py`      | `data/clean_data.csv`                        | `data/clustered_data.csv`, `analysis/output/` (profile cụm, hình PCA, hình chọn K) |
-| `level_price.py` | `data/clustered_data.csv`                    | `analysis/output/level_by_cluster_*.csv`, `price_now_by_cluster.csv`               |
-| `export_json.py` | `data/clustered_data.csv` và các file output | JSON trong `web/frontend/public/data/`                                             |
+| Script           | Đầu ra                                                                                         |
+| :--------------- | :--------------------------------------------------------------------------------------------- |
+| `clean.py`       | `data/clean_data.csv`, log tại `analysis/output/clean_log.txt`                                 |
+| `features.py`    | `analysis/output/features_scaled.csv`                                                          |
+| `pca.py`         | Các file PCA trong `analysis/output/`                                                          |
+| `kmeans.py`      | `data/clustered_data.csv` và profile/chỉ số cụm trong `analysis/output/`                       |
+| `export_json.py` | `summary.json`, `clusters.json`, `breakdown.json` và ảnh PCA trong `web/frontend/public/data/` |
+| `train_model.py` | Mô hình dự đoán tại `web/backend/models/cluster_model.json`                                    |
+| `build_db.py`    | Database SQLite tại `web/backend/data/courses.db`                                              |
 
-Sau đó chạy lại dashboard như Cách 1.
+> [!IMPORTANT]
+> Pipeline mặc định của ứng dụng được cấu hình cho **K = 3**. Sau khi tạo lại dữ liệu/mô hình, hãy **khởi động lại backend** để nạp mô hình mới. Nếu đổi K, cần đồng bộ tên và mô tả cụm trong `analysis/cluster_meta.json`.
 
-## Cách 3: Cào lại dữ liệu từ Udemy
+---
 
-Dữ liệu cào bằng script JavaScript chạy trực tiếp trong trình duyệt, không cần Selenium hay Playwright.
+## 🕸️ Thu thập dữ liệu Udemy
 
-1. Mở trang kết quả tìm kiếm Udemy của một chủ đề (Python, Lập trình web, Tiếng Anh, Thiết kế đồ họa, Kinh doanh).
-2. Nhấn `F12`, chọn tab **Console**.
-3. Dán nội dung `scripts/collect_data.js` rồi chạy. Script gom các thẻ khóa học trên trang và lưu vào `localStorage` theo chủ đề (`TOPIC`). Lặp lại cho từng trang kết quả và từng chủ đề.
-4. Khi đã gom xong, dán `scripts/export_csv.js` vào Console để tải file CSV.
-5. Lưu file thành `data/raw_data.csv` (nên giữ một bản sao `data/raw_data_backup.csv`), rồi chạy lại từ **Cách 2, Bước 2**.
+> [!TIP]
+> Việc thu thập chạy trong **Console của trình duyệt**, không cần Selenium hay Playwright.
 
-Lưu ý: chỉ thu thập thông tin hiển thị công khai trên thẻ khóa học. Giao diện Udemy có thể thay đổi nên script có thể cần chỉnh lại.
+1. Mở trang kết quả tìm kiếm Udemy cho một chủ đề.
+2. Mở DevTools bằng `F12`, chọn **Console**.
+3. Trong `scripts/collect_data.js`, đặt `TOPIC` thành một trong các giá trị `python`, `web`, `english`, `design`, `business`. Chạy script trên từng trang kết quả cần thu thập.
+4. Chạy `scripts/export_csv.js` để tải CSV, rồi lưu thành `data/raw_data.csv`.
+5. Chạy lại pipeline phân tích ở trên.
 
-## Cấu trúc thư mục
+> [!WARNING]
+> Script đọc thông tin hiển thị công khai trên các thẻ khóa học. Giao diện Udemy có thể thay đổi, vì vậy dữ liệu thu thập và kết quả phân cụm có thể khác snapshot hiện tại.
 
-```
-CODE
-├── analysis/      Mã Python (clean, kmeans, level_price, export_json, export_point) và output/
-├── data/          raw_data.csv, raw_data_backup.csv, clean_data.csv, clustered_data.csv
-├── docs/          ke-hoach-thuc-hien.md
-├── scripts/       collect_data.js, export_csv.js
-└── web/frontend/  Dashboard React + Vite
-    ├── public/data/   Các file JSON cho dashboard
-    └── src/           App.jsx, components/, hooks/useData.js, lib/format.js
-```
+---
 
-## Xử lý lỗi thường gặp
+## 🧯 Xử lý lỗi thường gặp
 
-- **`npm install` báo lỗi:** kiểm tra `node -v` (cần 18 trở lên), xóa thư mục `node_modules` và `package-lock.json` rồi cài lại.
-- **Dashboard trắng hoặc không có dữ liệu:** kiểm tra các file JSON có trong `web/frontend/public/data/` không; nếu thiếu, chạy lại `analysis/export_json.py`.
-- **`ModuleNotFoundError` khi chạy Python:** chưa kích hoạt môi trường ảo hoặc chưa chạy `pip install -r analysis/requirements.txt`.
-- **Script báo không tìm thấy file CSV:** chạy lệnh Python từ thư mục gốc `CODE`, không chạy từ bên trong `analysis/`.
+| ❌ Triệu chứng                            | ✅ Cách khắc phục                                                                                                               |
+| :---------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------ |
+| **Không cài được frontend**               | Kiểm tra Node.js đáp ứng phiên bản tối thiểu nêu trên, sau đó chạy lại `npm ci` trong `web/frontend/`.                          |
+| **Các trang khóa học/dự đoán báo lỗi**    | Kiểm tra backend đang chạy ở cổng 8000; nếu database chưa có, chạy `python web/backend/scripts/build_db.py`.                    |
+| **Frontend không hiện số liệu tổng quan** | Kiểm tra các JSON trong `web/frontend/public/data/`; nếu thiếu, chạy lại pipeline đến `analysis/export_json.py`.                |
+| **API dự đoán không tải được mô hình**    | Kiểm tra `web/backend/models/cluster_model.json` tồn tại; nếu chưa có, chạy `analysis/train_model.py`.                          |
+| **Thiếu module Python**                   | Kích hoạt `.venv` rồi cài đúng requirements (`web/backend/requirements.txt` cho API, `analysis/requirements.txt` cho pipeline). |
+
+<div align="center">
+
+---
+
+_Chúc bạn chạy dự án thành công! 🎉_
+
+</div>

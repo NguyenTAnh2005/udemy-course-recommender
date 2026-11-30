@@ -2,6 +2,7 @@ import fastapi
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.routes.course import router as course_router
+from app.routes.predict import router as predict_router
 
 app = fastapi.FastAPI()
 
@@ -15,3 +16,4 @@ app.add_middleware(
 )
 
 app.include_router(course_router)
+app.include_router(predict_router)

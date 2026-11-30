@@ -18,11 +18,9 @@ FEATS = ["price_list", "rating", "num_ratings", "hours", "lectures", "discount_p
 LEVEL_ORDER = ["Beginner", "Intermediate", "Expert", "All Levels", "Missing"]
 N_PRICE_BINS = 5  # số khoảng giá (chia theo phân vị toàn bộ dữ liệu)
 
-# Sau khi phân tích xong, đặt tên cụm ở đây rồi chạy lại, ví dụ:
-CLUSTER_NAMES = {}
-# Mô tả tự điền sau khi phân tích xong; cụm nào không có sẽ dùng mô tả tự sinh
-# CLUSTER_DESCS = {0: "Khóa ngắn, ít người học...", 1: "..."}
-CLUSTER_DESCS = {}
+_META = json.loads((Path(__file__).resolve().parent / "cluster_meta.json").read_text(encoding="utf-8"))
+CLUSTER_NAMES = {int(k): v for k, v in _META["names"].items()}
+CLUSTER_DESCS = {int(k): v for k, v in _META["descs"].items()}
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--k", type=int, default=3, help="số cụm đã chốt (mặc định 3)")

@@ -5,6 +5,7 @@ import OverviewTab from "./components/tabs/OverviewTab";
 import ClustersTab from "./components/tabs/ClustersTab";
 import BreakdownTab from "./components/tabs/BreakdownTab";
 import CoursesTab from "./components/tabs/CoursesTab";
+import PredictTab from "./components/tabs/PredictTab";
 
 export default function App() {
   return (
@@ -15,6 +16,7 @@ export default function App() {
         <Route path="/clusters" element={<ClustersTab />} />
         <Route path="/breakdown" element={<BreakdownTab />} />
         <Route path="/courses" element={<CoursesTab />} />
+        <Route path="/predict" element={<PredictTab />} /> {/* ← MỚI */}
         <Route path="*" element={<Navigate to="/overview" replace />} />
       </Route>
     </Routes>

@@ -30,7 +30,7 @@ export default function ClustersTab() {
               </div>
               <p className={`${TEXT_MUTED} mt-1`}>{fmtNum(c.n_courses)} khóa học</p>
 
-              {/* Mô tả cụm (mới) */}
+              {/* Mô tả cụm */}
               {c.desc && (
                 <p className="mt-3 rounded-xl bg-slate-50 p-3 text-sm leading-relaxed text-slate-600 ring-1 ring-slate-200/70 dark:bg-slate-800/60 dark:text-slate-300 dark:ring-slate-800">
                   {c.desc}
