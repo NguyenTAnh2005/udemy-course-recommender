@@ -1,6 +1,6 @@
-// src/components/Layout.jsx
-import { Outlet, useLocation } from "react-router-dom";
 import { useEffect } from "react";
+import { Outlet, useLocation } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
 import Container from "./Container";
 import Tabs from "./Tabs";
 import ThemeToggle from "./ThemeToggle";
@@ -11,7 +11,6 @@ export default function Layout() {
   const { data, error } = useData();
   const { pathname } = useLocation();
 
-  // scroll to top khi đổi tab
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [pathname]);
@@ -33,7 +32,17 @@ export default function Layout() {
 
       <main>
         <Container className="py-6 sm:py-8">
-          <Outlet context={{ data, error }} />
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={pathname}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+            >
+              <Outlet context={{ data, error }} />
+            </motion.div>
+          </AnimatePresence>
         </Container>
       </main>
 

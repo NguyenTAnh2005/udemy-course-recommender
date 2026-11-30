@@ -4,7 +4,7 @@ import useFilters from "../../hooks/useFilters";
 import { CARD_BASE, TEXT_SUBTITLE, TEXT_MUTED, INPUT_BASE } from "../../utils/style";
 import { COLORS, fmtNum, fmtVND } from "../../lib/format";
 import Pagination from "../Pagination";
-import { LoadingBox, ErrorBox } from "../Common";
+import { LoadingBox, ErrorBox, TableSkeleton } from "../Common";
 
 const SORT_OPTIONS = [
   { value: "num_ratings", label: "Số đánh giá" },
@@ -250,12 +250,15 @@ export default function CoursesTab() {
               </tr>
             </thead>
             <tbody>
-              {data.items.length === 0 && !loading && (
-                <tr>
-                  <td colSpan={9} className="px-3 py-10 text-center text-slate-500 dark:text-slate-400">
-                    Không có khóa học phù hợp.
-                  </td>
-                </tr>
+              {loading && data.items.length === 0 ? (
+                <TableSkeleton rows={pageSize > 20 ? 10 : pageSize} cols={9} />
+              ) : (
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-slate-500 dark:bg-slate-800/60 dark:text-slate-400">
+                    <tr>{/* ...các <th> giữ nguyên... */}</tr>
+                  </thead>
+                  <tbody>{/* ...map items giữ nguyên... */}</tbody>
+                </table>
               )}
               {data.items.map((c) => (
                 <tr
