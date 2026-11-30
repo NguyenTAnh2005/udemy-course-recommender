@@ -3,14 +3,24 @@
 @tailwind utilities;
 
 @layer base {
-  html, body {
-    transition: background-color 0.3s ease, color 0.3s ease;
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
-  
-  /* Chỉ làm mượt grid và text của Recharts để tránh lag hover */
-  .recharts-cartesian-grid line,
-  .recharts-cartesian-axis line,
-  .recharts-text {
-    transition: stroke 0.3s ease, fill 0.3s ease !important;
+  body {
+    /* tránh nhảy layout khi scrollbar xuất hiện */
+    scrollbar-gutter: stable;
+  }
+  /* scrollbar mảnh cho cả 2 theme */
+  ::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: rgb(203 213 225);
+    border-radius: 9999px;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background-color: rgb(51 65 85);
   }
 }

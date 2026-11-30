@@ -1,27 +1,27 @@
 // src/hooks/useData.js
-import { useEffect, useState } from 'react'
+import { useEffect, useState } from "react";
 
-const FILES = ['summary', 'clusters', 'breakdown', 'points', 'courses']
+const FILES = ["summary", "clusters", "breakdown"];
 
 export default function useData() {
-  const [data, setData] = useState(null)
-  const [error, setError] = useState(null)
+  const [data, setData] = useState(null);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     Promise.all(
-      FILES.map(f =>
-        fetch(`/data/${f}.json`).then(r => {
-          if (!r.ok) throw new Error(`${f}.json: ${r.status}`)
-          return r.json()
-        })
-      )
+      FILES.map((f) =>
+        fetch(`/data/${f}.json`).then((r) => {
+          if (!r.ok) throw new Error(`${f}.json: ${r.status}`);
+          return r.json();
+        }),
+      ),
     )
-      .then(res => {
-        const d = Object.fromEntries(FILES.map((f, i) => [f, res[i]]))
-        setData(d)
+      .then((res) => {
+        const d = Object.fromEntries(FILES.map((f, i) => [f, res[i]]));
+        setData(d);
       })
-      .catch(setError)
-  }, [])
+      .catch(setError);
+  }, []);
 
-  return { data, error }
+  return { data, error };
 }
