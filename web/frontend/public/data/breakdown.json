@@ -1,1 +1,66 @@
-{"topic_by_cluster":{"keys":["business","design","english","python","web"],"rows":[{"cluster":0,"total":4244,"business":1133,"design":1011,"english":925,"python":581,"web":594},{"cluster":1,"total":2579,"business":387,"design":422,"english":361,"python":714,"web":695},{"cluster":2,"total":1249,"business":169,"design":249,"english":189,"python":348,"web":294}]},"level_by_cluster":{"keys":["Beginner","Intermediate","Expert","All Levels"],"rows":[{"cluster":0,"total":4244,"Beginner":1349,"Intermediate":614,"Expert":60,"All Levels":2221},{"cluster":1,"total":2579,"Beginner":753,"Intermediate":269,"Expert":36,"All Levels":1521},{"cluster":2,"total":1249,"Beginner":238,"Intermediate":193,"Expert":24,"All Levels":794}]},"price_bin_by_cluster":{"keys":["199k–2,499k"],"rows":[{"cluster":0,"total":4244,"199k–2,499k":4244},{"cluster":1,"total":2579,"199k–2,499k":2579},{"cluster":2,"total":1249,"199k–2,499k":1249}]},"price_list_bin_by_cluster":{"keys":["399k–509k","509k–2,499k"],"rows":[{"cluster":0,"total":4244,"399k–509k":3991,"509k–2,499k":253},{"cluster":1,"total":2579,"399k–509k":2487,"509k–2,499k":92},{"cluster":2,"total":1249,"399k–509k":0,"509k–2,499k":1249}]},"price_now_stats":[{"cluster":0,"count":4244,"min":199000.0,"p25":199000.0,"median":199000.0,"p75":199000.0,"max":2499000.0,"mean":227473.1385},{"cluster":1,"count":2579,"min":199000.0,"p25":199000.0,"median":199000.0,"p75":199000.0,"max":2499000.0,"mean":229973.2454},{"cluster":2,"count":1249,"min":199000.0,"p25":199000.0,"median":199000.0,"p75":219000.0,"max":349000.0,"mean":214588.4708}]}
+{
+  "topic_by_cluster": {
+    "keys": ["business", "design", "english", "python", "web"],
+    "rows": [
+      { "cluster": 0, "total": 4244, "business": 1133, "design": 1011, "english": 925, "python": 581, "web": 594 },
+      { "cluster": 1, "total": 2579, "business": 387, "design": 422, "english": 361, "python": 714, "web": 695 },
+      { "cluster": 2, "total": 1249, "business": 169, "design": 249, "english": 189, "python": 348, "web": 294 }
+    ]
+  },
+  "level_by_cluster": {
+    "keys": ["Beginner", "Intermediate", "Expert", "All Levels"],
+    "rows": [
+      { "cluster": 0, "total": 4244, "Beginner": 1349, "Intermediate": 614, "Expert": 60, "All Levels": 2221 },
+      { "cluster": 1, "total": 2579, "Beginner": 753, "Intermediate": 269, "Expert": 36, "All Levels": 1521 },
+      { "cluster": 2, "total": 1249, "Beginner": 238, "Intermediate": 193, "Expert": 24, "All Levels": 794 }
+    ]
+  },
+  "price_bin_by_cluster": {
+    "keys": ["199k–2,499k"],
+    "rows": [
+      { "cluster": 0, "total": 4244, "199k–2,499k": 4244 },
+      { "cluster": 1, "total": 2579, "199k–2,499k": 2579 },
+      { "cluster": 2, "total": 1249, "199k–2,499k": 1249 }
+    ]
+  },
+  "price_list_bin_by_cluster": {
+    "keys": ["399k–509k", "509k–2,499k"],
+    "rows": [
+      { "cluster": 0, "total": 4244, "399k–509k": 3991, "509k–2,499k": 253 },
+      { "cluster": 1, "total": 2579, "399k–509k": 2487, "509k–2,499k": 92 },
+      { "cluster": 2, "total": 1249, "399k–509k": 0, "509k–2,499k": 1249 }
+    ]
+  },
+  "price_now_stats": [
+    {
+      "cluster": 0,
+      "count": 4244,
+      "min": 199000.0,
+      "p25": 199000.0,
+      "median": 199000.0,
+      "p75": 199000.0,
+      "max": 2499000.0,
+      "mean": 227473.1385
+    },
+    {
+      "cluster": 1,
+      "count": 2579,
+      "min": 199000.0,
+      "p25": 199000.0,
+      "median": 199000.0,
+      "p75": 199000.0,
+      "max": 2499000.0,
+      "mean": 229973.2454
+    },
+    {
+      "cluster": 2,
+      "count": 1249,
+      "min": 199000.0,
+      "p25": 199000.0,
+      "median": 199000.0,
+      "p75": 219000.0,
+      "max": 349000.0,
+      "mean": 214588.4708
+    }
+  ]
+}

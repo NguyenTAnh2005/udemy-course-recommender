@@ -1,0 +1,35 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign center
+
+autonumber
+
+' --- Bóp chiều ngang ---
+' skinparam maxMessageSize 40             
+skinparam participantPadding 10         
+skinparam boxPadding 10            
+skinparam sequenceMessageAlign center
+skinparam wrapWidth 180                 
+' skinparam scale 1.4                   ' phóng to/thu nhỏ toàn sơ đồ
+' ===================================
+
+actor "Người dùng" as U
+participant "React\n(trang dự đoán)" as R
+participant "FastAPI" as A
+participant "Tiền xử lý" as P
+participant "Mô hình đã huấn luyện" as M
+collections "cluster_meta.json" as C
+
+U -> R : Nhập 6 thuộc tính \n khóa học mới
+R -> A : POST /api/predict
+A -> P : Áp dụng đúng quy trình \n như lúc huấn luyện
+P --> A : Vector đặc trưng \n đã chuẩn hóa
+A -> M : predict(vector)
+M --> A : Nhãn cụm
+A -> C : Tra tên + mô tả cụm
+C --> A : Tên, mô tả
+A --> R : JSON {cụm, tên cụm, mô tả}
+R --> U : Hiển thị \n kết quả dự đoán
+
+@enduml

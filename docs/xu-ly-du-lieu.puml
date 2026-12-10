@@ -1,0 +1,69 @@
+@startuml
+skinparam dpi 200
+skinparam nodesep 40
+skinparam ranksep 40
+skinparam padding 8
+skinparam linetype ortho
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam roundcorner 12
+skinparam ArrowColor #444444
+skinparam ArrowThickness 1.2
+skinparam rectangle {
+  BackgroundColor #F5F7FA
+  BorderColor #5B6B7F
+}
+
+' --- stereotype riêng cho node nhỏ ---
+skinparam rectangle<<compact>> {
+  FontSize 11
+  Padding 4
+}
+
+top to bottom direction
+
+package "Giai đoạn 1: Xử lý dữ liệu ngoại tuyến" {
+  together {
+    rectangle "Udemy" as udemy #FFF3E0
+    rectangle "Thu thập\n(script JS trên console\n→ CSV)" as crawl
+    rectangle "Làm sạch\n(clean.py)" as clean
+    rectangle "Chuẩn bị đặc trưng\n(features.py)" as feat
+    rectangle "K-means\n(kmeans.py)" as km #E8F5E9
+  }
+  udemy --> crawl
+  crawl --> clean
+  clean --> feat
+  feat --> km
+}
+
+package "Nhánh 1: JSON tĩnh" #FFFFFF {
+  together {
+    rectangle "export_json.py" as exp <<compact>>
+    rectangle "summary.json\nclusters.json\nbreakdown.json\nclusters_pca.png" as json <<compact>>
+    rectangle "web/frontend/public/data" as pub <<compact>>
+    rectangle "React Dashboard" as dash <<compact>> #E3F2FD
+  }
+  exp --> json
+  json --> pub
+  pub --> dash : đọc trực tiếp
+}
+
+package "Nhánh 2: SQLite + API" #FFFFFF {
+  together {
+    rectangle "clustered_data.csv" as csv <<compact>>
+    rectangle "build_db.py" as bdb <<compact>>
+    database "courses.db\n(SQLite)" as db
+    rectangle "FastAPI" as api <<compact>> #FFF8E1
+    rectangle "React\n(trang tra cứu,\ntrang dự đoán)" as web <<compact>> #E3F2FD
+  }
+  csv --> bdb
+  bdb --> db
+  db --> api
+  api --> web
+}
+
+km --> exp
+km --> csv : clustered_data.csv
+@enduml

@@ -1,0 +1,26 @@
+@startuml
+skinparam dpi 200
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign center
+autonumber
+
+actor "Người dùng" as U
+participant "React\n(trang tra cứu)" as R
+participant "FastAPI" as A
+database "SQLite\n(courses.db)" as D
+
+== Nạp giá trị cho bộ lọc ==
+R -> A : GET /api/courses/filters
+A -> D : SELECT DISTINCT (chủ đề, cụm, trình độ, ...)
+D --> A : Danh sách giá trị
+A --> R : JSON giá trị bộ lọc
+
+== Tìm kiếm / lọc / phân trang ==
+U -> R : Nhập từ khóa + chọn bộ lọc\n(chủ đề, cụm, trình độ, khoảng giá...)
+R -> A : GET /api/courses?q=...&topic=...&page=...
+A -> D : Truy vấn tham số hóa (?)\nLIMIT / OFFSET
+D --> A : Các dòng khóa học
+A --> R : JSON danh sách khóa học (+ tổng số)
+R --> U : Hiển thị bảng kết quả
+@enduml

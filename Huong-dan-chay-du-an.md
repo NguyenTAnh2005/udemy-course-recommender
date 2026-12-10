@@ -35,7 +35,7 @@
 
 Kiểm tra phiên bản:
 
-```powershell
+```cmd
 python --version
 node --version
 npm --version
@@ -49,7 +49,7 @@ npm --version
 
 Mở **terminal thứ nhất** tại thư mục gốc `code/`:
 
-```powershell
+```cmd
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r web/backend/requirements.txt
@@ -58,13 +58,13 @@ python -m pip install -r web/backend/requirements.txt
 > [!NOTE]
 > Database SQLite **không được lưu trong Git**. Tạo database lần đầu từ `data/clustered_data.csv`:
 
-```powershell
+```cmd
 python web/backend/scripts/build_db.py
 ```
 
 Sau đó chạy API:
 
-```powershell
+```cmd
 python -m uvicorn main:app --app-dir web/backend --reload
 ```
 
@@ -82,9 +82,9 @@ python -m uvicorn main:app --app-dir web/backend --reload
 
 Mở **terminal thứ hai** tại thư mục gốc `code/`:
 
-```powershell
+```cmd
 cd web/frontend
-npm ci
+npm install
 npm run dev
 ```
 
@@ -102,14 +102,14 @@ Mở địa chỉ Vite in ra trong terminal, thường là **<http://localhost:5
 
 Từ thư mục gốc `code/`, kích hoạt môi trường ảo rồi cài các thư viện phân tích:
 
-```powershell
+```cmd
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r analysis/requirements.txt
 ```
 
 Chạy các script **theo đúng thứ tự**:
 
-```powershell
+```cmd
 python analysis/clean.py
 python analysis/features.py
 python analysis/pca.py

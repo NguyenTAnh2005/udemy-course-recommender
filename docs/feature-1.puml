@@ -1,0 +1,24 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign center
+autonumber
+
+actor "Người dùng" as U
+participant "React Dashboard" as R
+collections "JSON tĩnh\n(summary / clusters /\nbreakdown)" as J
+participant "Ảnh PCA tĩnh\n(clusters_pca.png)" as P
+
+U -> R : Mở Dashboard
+R -> J : Tải 3 tệp JSON
+J --> R : Dữ liệu thống kê
+R -> P : Tải ảnh PCA
+P --> R : Ảnh
+R -> R : Vẽ thẻ tổng quan (số khóa, số cụm, silhouette)
+R -> R : Vẽ thẻ mô tả từng cụm
+R -> R : Vẽ biểu đồ silhouette theo K
+R -> R : Vẽ biểu đồ chủ đề, trình độ,\nkhoảng giá theo cụm
+R --> U : Hiển thị Dashboard
+
+note over R, J : Không qua backend
+@enduml
